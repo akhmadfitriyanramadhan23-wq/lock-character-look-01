@@ -4,6 +4,14 @@
 Revision: compressed the formula to 992 characters so every judge
 criterion (sheet, seed/LoRA, prompt slots, sound, finish, fixes)
 fits the 1000-character gate with concrete defaults.
+
+Why seed + reference sheet are locked together: the approved sheet
+(character.png) is the visual ground truth for face, hair, wardrobe
+and palette, while the fixed seed (421337) pins the generator's
+random starting point, so img2vid/LoRA shots inherit the same Tiko
+instead of re-rolling a lookalike each cut. Only [action] varies;
+changing either lock would reintroduce drift the formula exists
+to prevent.
 """
 import os
 
